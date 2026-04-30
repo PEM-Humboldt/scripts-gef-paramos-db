@@ -14,7 +14,7 @@ import os
 import logging
 import psycopg2
 import psycopg2.pool
-from dotenv import load_dotenv
+from dotenv import load_dotenv, find_dotenv
 
 from utils.functions import clean_text
 from utils.catalogue_ceiba import process_ceiba
@@ -22,6 +22,7 @@ from utils.catalogue_geonetwork import process_geonetwork
 from utils.catalogue_biocultural import process_biocultural
 
 # Configuración de logging
+load_dotenv(find_dotenv())
 log_file_path = os.getenv('LOG_FILE_PATH')
 logging.basicConfig(
     level=logging.INFO,
